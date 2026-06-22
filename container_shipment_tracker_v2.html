@@ -1,0 +1,676 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  color-scheme: light;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --color-bg: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-border: #d7dfe8;
+  --color-primary: #2457a6;
+  --color-accent: #1f8a60;
+  --color-accent-soft: #e7f6ef;
+  --color-danger: #c93b3b;
+  --color-text-primary: #142233;
+  --color-text-secondary: #5f6b7a;
+  --color-text-tertiary: #8a96a6;
+  --radius-lg: 12px;
+  --radius-md: 10px;
+}
+body {
+  background: linear-gradient(180deg, #fbfcfd 0%, var(--color-bg) 100%);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+.dashboard {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.25rem 0 1.75rem;
+}
+.header,
+.search-bar,
+.stats-row,
+.table-wrap,
+.detail-panel,
+.modal-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  margin-bottom: 1rem;
+}
+.header-left { display: flex; align-items: center; gap: 14px; }
+.header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.logo-mark {
+  width: 42px;
+  height: 42px;
+  background: var(--color-primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-mark i { color: #d8e8ff; font-size: 21px; }
+.brand-name { font-size: 18px; font-weight: 700; }
+.brand-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.eyebrow,
+.status-chip,
+.overview-bar,
+.table-meta { display: none; }
+.add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--color-primary);
+  color: #f4f9ff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.add-btn:hover { background: #1f4b8f; }
+.stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 1rem; }
+.stat-card { position: relative; overflow: hidden; padding: 14px; }
+.stat-card::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--color-primary); }
+.stat-card:nth-child(3)::before { background: var(--color-accent); }
+.stat-card:nth-child(4)::before { background: var(--color-danger); }
+.stat-label { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.7px; }
+.stat-value { font-size: 26px; font-weight: 700; line-height: 1; }
+.stat-value.on-time { color: var(--color-accent); }
+.stat-value.delayed { color: var(--color-danger); }
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 0.75rem;
+  padding: 12px;
+}
+.search-wrap { flex: 1; position: relative; }
+.search-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--color-text-tertiary); font-size: 16px; pointer-events: none; }
+.search-wrap input {
+  width: 100%;
+  padding: 12px 14px 12px 38px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fff;
+  color: var(--color-text-primary);
+  outline: none;
+}
+.search-wrap input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(36, 87, 166, 0.1); }
+.filter-btn {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.filter-btn.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+.table-wrap { overflow: hidden; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+thead { background: #f4f7fb; }
+thead th {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 13px 14px;
+  text-align: left;
+}
+tbody tr { border-bottom: 1px solid var(--color-border); cursor: pointer; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #f8fafc; }
+tbody tr.selected { background: #eef4fc; box-shadow: inset 3px 0 0 var(--color-primary); }
+tbody td { padding: 13px 14px; font-size: 13px; color: var(--color-text-primary); vertical-align: middle; }
+.container-id { font-family: var(--font-sans); font-size: 12px; font-weight: 700; color: var(--color-primary); }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-transit { background: #e8f0fb; color: #184a78; }
+.badge-arrived { background: var(--color-accent-soft); color: #166446; }
+.badge-on-time { background: var(--color-accent-soft); color: #166446; border: 1px solid #c8e9d9; }
+.badge-delayed { background: #fde6e6; color: #9d2d2d; border: 1px solid #f5c1c1; }
+.badge-warning { background: #faeed6; color: #8a570f; border: 1px solid #f3ce8a; }
+.badge-loading { background: #f1f4f8; color: var(--color-text-secondary); border: 1px solid var(--color-border); }
+.pos-tag { font-size: 12px; color: var(--color-text-secondary); }
+.table-wrap tbody tr td:first-child { position: relative; }
+.table-wrap tbody tr td:first-child::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: transparent; }
+.table-wrap tbody tr:hover td:first-child::before { background: var(--color-primary); }
+.detail-panel { margin-top: 1rem; overflow: hidden; display: none; }
+.detail-panel.open { display: block; }
+.detail-header {
+  background: #f4f7fb;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.detail-title { font-size: 14px; font-weight: 700; color: var(--color-text-primary); }
+.detail-actions { display: flex; align-items: center; gap: 12px; }
+.detail-close, .detail-action { background: none; border: none; color: var(--color-primary); cursor: pointer; line-height: 1; padding: 0; }
+.detail-close { font-size: 18px; }
+.detail-action {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+}
+.detail-action:hover { background: #f8fafc; }
+.detail-body { padding: 18px; }
+.detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.detail-field { padding: 12px 13px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #fff; }
+.detail-field label { font-size: 11px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+.detail-field span { font-size: 14px; color: var(--color-text-primary); font-weight: 600; }
+.detail-field span.mono { font-size: 13px; }
+.journey-bar { display: flex; align-items: flex-start; }
+.j-node { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.j-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--color-primary); flex-shrink: 0; margin-top: 2px; }
+.j-dot.current { background: #cf8a1a; box-shadow: 0 0 0 4px #faeeda; }
+.j-dot.done { background: var(--color-accent); }
+.j-label { font-size: 10px; color: var(--color-text-secondary); text-align: center; max-width: 68px; line-height: 1.35; }
+.j-line { flex: 1; height: 2px; background: var(--color-border); margin-top: 7px; }
+.j-line.done { background: var(--color-accent); }
+.empty-state { text-align: center; padding: 3rem 1rem; color: var(--color-text-secondary); font-size: 14px; }
+.empty-state i { font-size: 32px; display: block; margin-bottom: 10px; color: var(--color-text-tertiary); }
+.empty-state strong { display: block; color: var(--color-text-primary); margin-bottom: 4px; }
+.eta-date { font-size: 12px; font-family: var(--font-sans); }
+.dashboard-intro { margin: 0 0 1rem; padding: 0 4px; color: var(--color-text-secondary); font-size: 13px; line-height: 1.5; }
+@media (max-width: 1100px) {
+  .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .header, .search-bar { flex-direction: column; align-items: stretch; }
+  .header-actions { width: 100%; justify-content: space-between; }
+  .add-btn { width: 100%; justify-content: center; }
+  .search-bar { gap: 12px; }
+  .filter-btn { justify-content: center; }
+  .table-wrap { overflow-x: auto; }
+  table { min-width: 860px; }
+  .dashboard { padding-inline: 0.75rem; }
+}
+@media (max-width: 640px) {
+  .stats-row { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .modal-box { padding: 18px; }
+}
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+.modal-overlay.open { display: flex; }
+.modal-box { padding: 24px; width: 440px; max-width: 95vw; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.modal-title { font-size: 16px; font-weight: 700; color: var(--color-text-primary); }
+.modal-sub { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 20px; line-height: 1.5; }
+.modal-close { background: none; border: none; cursor: pointer; font-size: 18px; color: var(--color-text-secondary); }
+.field-group { display: grid; gap: 12px; }
+.field-wrap label { font-size: 12px; color: var(--color-text-secondary); display: block; margin-bottom: 4px; }
+.field-wrap input,
+.field-wrap select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--color-text-primary);
+  font: inherit;
+  outline: none;
+}
+.field-wrap input:focus,
+.field-wrap select:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(36, 87, 166, 0.1); }
+.modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.btn-cancel { padding: 10px 16px; border: 1px solid var(--color-border); border-radius: 10px; background: #fff; cursor: pointer; font-size: 13px; color: var(--color-text-secondary); }
+.btn-lookup { padding: 10px 20px; background: var(--color-primary); color: #e8f4ff; border: none; border-radius: 10px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 7px; }
+.btn-lookup:disabled { opacity: 0.55; cursor: not-allowed; }
+.spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #e8f4ff; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.lookup-status { margin-top: 14px; padding: 10px 14px; border-radius: var(--radius-md); font-size: 13px; display: none; }
+.lookup-status.loading { display: flex; align-items: center; gap: 10px; background: #f1f4f8; color: var(--color-text-secondary); }
+.lookup-status.error { display: block; background: #fceaea; color: #791f1f; border: 1px solid #f7c1c1; }
+.lookup-status.success { display: block; background: var(--color-accent-soft); color: #085041; border: 1px solid #c8e9d9; }
+.shimmer { background: linear-gradient(90deg, #edf2f7 25%, #ffffff 50%, #edf2f7 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: 999px; height: 12px; display: inline-block; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+</style>
+
+<div class="dashboard">
+  <div class="header">
+    <div class="header-left">
+      <div class="logo-mark"><i class="ti ti-ship" aria-hidden="true"></i></div>
+      <div>
+        <div class="brand-name">CargoTrack</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="add-btn" onclick="openModal()">
+        <i class="ti ti-plus" aria-hidden="true"></i> Track container
+      </button>
+    </div>
+  </div>
+  <div class="search-bar">
+    <div class="search-wrap">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <input type="text" id="searchInput" placeholder="Search by container ID, description, or origin…" oninput="renderTable()" />
+    </div>
+    <button class="filter-btn active" id="filterAll" onclick="setFilter('all')">All</button>
+    <button class="filter-btn" id="filterTransit" onclick="setFilter('In Transit')">In Transit</button>
+    <button class="filter-btn" id="filterDelayed" onclick="setFilter('Delayed')">Delayed</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:120px">Container ID</th>
+          <th style="width:140px">Description</th>
+          <th style="width:100px">Origin</th>
+          <th style="width:100px">Destination</th>
+          <th style="width:100px">Status</th>
+          <th style="width:130px">Current position</th>
+          <th style="width:90px">ETA</th>
+          <th style="width:90px">Arrival</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+  <div class="detail-panel" id="detailPanel">
+    <div class="detail-header">
+      <span class="detail-title" id="detailTitle">Container details</span>
+      <div class="detail-actions">
+        <button class="detail-action" onclick="openEditModal()" aria-label="Edit entry"><i class="ti ti-pencil" aria-hidden="true"></i> Edit entry</button>
+        <button class="detail-close" onclick="closeDetail()" aria-label="Close"><i class="ti ti-x"></i></button>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-grid" id="detailGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Container Modal -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">Track a new container</span>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close"><i class="ti ti-x"></i></button>
+    </div>
+    <p class="modal-sub">Enter the container ID and a short description — AI will look up the rest of the details automatically.</p>
+    <div class="field-group">
+      <div class="field-wrap">
+        <label>Container ID <span style="color:#c93030;">*</span></label>
+        <input type="text" id="newId" placeholder="e.g. BEAU6355854" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Description <span style="color:#c93030;">*</span></label>
+        <input type="text" id="newDesc" placeholder="e.g. Electronics, spare parts…" />
+      </div>
+    </div>
+    <div class="lookup-status" id="lookupStatus"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-lookup" id="lookupBtn" onclick="lookupAndAdd()">
+        <i class="ti ti-sparkles" aria-hidden="true"></i> Look up & add
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Container Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">Edit container entry</span>
+      <button class="modal-close" onclick="closeEditModal()" aria-label="Close"><i class="ti ti-x"></i></button>
+    </div>
+    <p class="modal-sub">Update the shipment details below, then save to refresh the dashboard row and detail view.</p>
+    <div class="field-group">
+      <div class="field-wrap">
+        <label>Container ID</label>
+        <input type="text" id="editId" readonly />
+      </div>
+      <div class="field-wrap">
+        <label>Description</label>
+        <input type="text" id="editDesc" />
+      </div>
+      <div class="field-wrap">
+        <label>Origin</label>
+        <input type="text" id="editOrigin" />
+      </div>
+      <div class="field-wrap">
+        <label>Destination</label>
+        <input type="text" id="editDest" />
+      </div>
+      <div class="field-wrap">
+        <label>Status</label>
+        <select id="editStatus">
+          <option>In Transit</option>
+          <option>Arrived</option>
+        </select>
+      </div>
+      <div class="field-wrap">
+        <label>Current position</label>
+        <input type="text" id="editPos" />
+      </div>
+      <div class="field-wrap">
+        <label>ETA</label>
+        <input type="text" id="editEta" placeholder="YYYY.MM.DD" />
+      </div>
+      <div class="field-wrap">
+        <label>Arrival</label>
+        <select id="editArrival">
+          <option>On-Time</option>
+          <option>Delayed</option>
+          <option>Early</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+      <button class="btn-lookup" id="saveEditBtn" onclick="saveEditedEntry()">
+        <i class="ti ti-device-floppy" aria-hidden="true"></i> Save changes
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+let containers = [
+  { id:"BEAU6355854", desc:"NIKOT 316",        origin:"CHONGQING", dest:"COLOMBO", status:"In Transit", pos:"Taiwan Strait",     eta:"2026.07.12", arrival:"On-Time", updated:"2026.06.22" },
+  { id:"TRHU3924820", desc:"KMAX Spare parts",  origin:"CHONGQING", dest:"COLOMBO", status:"In Transit", pos:"South China Sea",   eta:"2026.07.23", arrival:"On-Time", updated:"2026.06.22" },
+  { id:"CAIU8692951", desc:"KMAX GLOCK 96",     origin:"NINGABO",   dest:"COLOMBO", status:"In Transit", pos:"NE of Singapore",   eta:"2026.07.12", arrival:"Delayed", updated:"2026.06.22" }
+];
+let activeFilter = 'all';
+let selectedId = null;
+
+function arrivalBadge(a) {
+  if (a === 'On-Time') return `<span class="badge badge-on-time"><i class="ti ti-circle-check" aria-hidden="true"></i>${a}</span>`;
+  if (a === 'Delayed')  return `<span class="badge badge-delayed"><i class="ti ti-alert-circle" aria-hidden="true"></i>${a}</span>`;
+  return `<span class="badge badge-warning">${a}</span>`;
+}
+function statusBadge(s) {
+  return s === 'Arrived'
+    ? `<span class="badge badge-arrived">${s}</span>`
+    : `<span class="badge badge-transit">${s}</span>`;
+}
+
+function renderTable() {
+  const search = (document.getElementById('searchInput').value || '').toLowerCase();
+  const body   = document.getElementById('tableBody');
+  const filtered = containers.filter(c => {
+    const matchSearch = !search ||
+      c.id.toLowerCase().includes(search) ||
+      c.desc.toLowerCase().includes(search) ||
+      c.origin.toLowerCase().includes(search) ||
+      c.pos.toLowerCase().includes(search);
+    const matchFilter =
+      activeFilter === 'all' ? true :
+      activeFilter === 'Delayed' ? c.arrival === 'Delayed' :
+      c.status === activeFilter;
+    return matchSearch && matchFilter;
+  });
+
+  if (filtered.length === 0) {
+    body.innerHTML = `<tr><td colspan="8"><div class="empty-state"><i class="ti ti-package-off" aria-hidden="true"></i><strong>No matching containers</strong><div>Try a different search term or switch filters.</div></div></td></tr>`;
+    updateStats(); return;
+  }
+
+  body.innerHTML = filtered.map(c => {
+    const isLoading = c._loading;
+    const shimCell = `<span class="shimmer" style="width:70px;"></span>`;
+    return `
+    <tr onclick="selectRow('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRow('${c.id}');}" class="${selectedId===c.id?'selected':''}" role="button" tabindex="0" aria-label="View details for ${c.id}">
+      <td><span class="container-id">${c.id}</span></td>
+      <td style="font-size:13px;">${c.desc}</td>
+      <td style="font-size:12px;color:var(--color-text-secondary);">${isLoading ? shimCell : c.origin}</td>
+      <td style="font-size:12px;color:var(--color-text-secondary);">${isLoading ? shimCell : c.dest}</td>
+      <td>${isLoading ? `<span class="badge badge-loading"><i class="ti ti-loader-2" style="animation:spin 0.7s linear infinite"></i> Looking up…</span>` : statusBadge(c.status)}</td>
+      <td class="pos-tag">${isLoading ? shimCell : c.pos}</td>
+      <td class="eta-date">${isLoading ? shimCell : c.eta}</td>
+      <td>${isLoading ? shimCell : arrivalBadge(c.arrival)}</td>
+    </tr>`;
+  }).join('');
+  updateStats();
+}
+
+function updateStats() {
+  const real = containers.filter(c => !c._loading);
+  document.getElementById('stat-total').textContent   = containers.length;
+  document.getElementById('stat-transit').textContent = real.filter(c => c.status==='In Transit').length;
+  document.getElementById('stat-ontime').textContent  = real.filter(c => c.arrival==='On-Time').length;
+  document.getElementById('stat-delayed').textContent = real.filter(c => c.arrival==='Delayed').length;
+}
+
+function setFilter(f) {
+  activeFilter = f;
+  ['filterAll','filterTransit','filterDelayed'].forEach(id => {
+    const b = document.getElementById(id);
+    b.classList.remove('active');
+  });
+  const map = { all:'filterAll', 'In Transit':'filterTransit', Delayed:'filterDelayed' };
+  const ab = document.getElementById(map[f]);
+  ab.classList.add('active');
+  renderTable();
+}
+
+function selectRow(id) {
+  const c = containers.find(x => x.id === id);
+  if (!c || c._loading) return;
+  if (selectedId === id) { selectedId = null; closeDetail(); renderTable(); return; }
+  selectedId = id;
+  renderTable();
+
+  document.getElementById('detailTitle').textContent = `${c.id} — ${c.desc}`;
+  const stops = [c.origin, c.pos, c.dest];
+  document.getElementById('journeyBar').innerHTML = stops.map((s, i) => {
+    const isLast = i === stops.length - 1;
+    const isDone = i < 1; const isCurrent = i === 1;
+    return `
+      <div class="j-node">
+        <div class="j-dot ${isDone?'done':isCurrent?'current':''}"></div>
+        <div class="j-label">${s}</div>
+      </div>
+      ${!isLast ? `<div class="j-line ${isDone?'done':''}"></div>` : ''}`;
+  }).join('');
+
+  document.getElementById('detailGrid').innerHTML = `
+    <div class="detail-field"><label>Container ID</label><span class="mono">${c.id}</span></div>
+    <div class="detail-field"><label>Description</label><span>${c.desc}</span></div>
+    <div class="detail-field"><label>Status</label><span>${c.status}</span></div>
+    <div class="detail-field"><label>Origin</label><span>${c.origin}</span></div>
+    <div class="detail-field"><label>Destination</label><span>${c.dest}</span></div>
+    <div class="detail-field"><label>Current position</label><span>${c.pos}</span></div>
+    <div class="detail-field"><label>ETA</label><span class="mono">${c.eta}</span></div>
+    <div class="detail-field"><label>Arrival</label><span>${c.arrival}</span></div>
+    <div class="detail-field"><label>Last updated</label><span class="mono">${c.updated}</span></div>
+  `;
+  document.getElementById('detailPanel').classList.add('open');
+}
+
+function closeDetail() {
+  document.getElementById('detailPanel').classList.remove('open');
+  selectedId = null; renderTable();
+}
+
+function openEditModal() {
+  const current = containers.find(item => item.id === selectedId);
+  if (!current) return;
+
+  document.getElementById('editId').value = current.id;
+  document.getElementById('editDesc').value = current.desc;
+  document.getElementById('editOrigin').value = current.origin;
+  document.getElementById('editDest').value = current.dest;
+  document.getElementById('editStatus').value = current.status;
+  document.getElementById('editPos').value = current.pos;
+  document.getElementById('editEta').value = current.eta;
+  document.getElementById('editArrival').value = current.arrival;
+  document.getElementById('editModal').classList.add('open');
+  setTimeout(() => document.getElementById('editDesc').focus(), 0);
+}
+
+function closeEditModal() {
+  document.getElementById('editModal').classList.remove('open');
+}
+
+function saveEditedEntry() {
+  const id = document.getElementById('editId').value.trim().toUpperCase();
+  const idx = containers.findIndex(item => item.id === id);
+  if (idx === -1) return;
+
+  containers[idx] = {
+    ...containers[idx],
+    desc: document.getElementById('editDesc').value.trim(),
+    origin: document.getElementById('editOrigin').value.trim().toUpperCase(),
+    dest: document.getElementById('editDest').value.trim().toUpperCase(),
+    status: document.getElementById('editStatus').value,
+    pos: document.getElementById('editPos').value.trim(),
+    eta: document.getElementById('editEta').value.trim(),
+    arrival: document.getElementById('editArrival').value,
+    updated: new Date().toISOString().slice(0,10).replace(/-/g,'.')
+  };
+
+  closeEditModal();
+  renderTable();
+  if (selectedId === id) {
+    selectedId = null;
+    selectRow(id);
+  }
+}
+
+function openModal() {
+  document.getElementById('addModal').classList.add('open');
+  document.getElementById('newId').value = '';
+  document.getElementById('newDesc').value = '';
+  setLookupStatus('idle');
+  setTimeout(() => document.getElementById('newId').focus(), 0);
+}
+function closeModal() {
+  document.getElementById('addModal').classList.remove('open');
+}
+
+document.getElementById('addModal').addEventListener('click', (event) => {
+  if (event.target === event.currentTarget) closeModal();
+});
+
+document.getElementById('searchInput').addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    event.currentTarget.value = '';
+    renderTable();
+  }
+});
+
+function setLookupStatus(state, msg) {
+  const el = document.getElementById('lookupStatus');
+  const btn = document.getElementById('lookupBtn');
+  if (state === 'idle') {
+    el.style.display = 'none'; el.className = 'lookup-status';
+    btn.disabled = false;
+    btn.innerHTML = `<i class="ti ti-sparkles" aria-hidden="true"></i> Look up & add`;
+  } else if (state === 'loading') {
+    el.style.display = 'flex'; el.className = 'lookup-status loading';
+    el.innerHTML = `<div class="spinner"></div> Searching for container details…`;
+    btn.disabled = true;
+    btn.innerHTML = `<div class="spinner"></div> Looking up…`;
+  } else if (state === 'error') {
+    el.style.display = 'block'; el.className = 'lookup-status error';
+    el.innerHTML = `<i class="ti ti-alert-circle" aria-hidden="true"></i> ${msg}`;
+    btn.disabled = false;
+    btn.innerHTML = `<i class="ti ti-sparkles" aria-hidden="true"></i> Try again`;
+  } else if (state === 'success') {
+    el.style.display = 'block'; el.className = 'lookup-status success';
+    el.innerHTML = `<i class="ti ti-circle-check" aria-hidden="true"></i> ${msg}`;
+    btn.disabled = true;
+  }
+}
+
+async function lookupAndAdd() {
+  const id   = document.getElementById('newId').value.trim().toUpperCase();
+  const desc = document.getElementById('newDesc').value.trim();
+  if (!id)   { setLookupStatus('error', 'Please enter a container ID.'); return; }
+  if (!desc) { setLookupStatus('error', 'Please enter a description.'); return; }
+  if (containers.find(c => c.id === id)) { setLookupStatus('error', `Container ${id} is already being tracked.`); return; }
+
+  setLookupStatus('loading');
+
+  const today = new Date().toISOString().slice(0,10).replace(/-/g,'.');
+  const placeholder = { id, desc, origin:'—', dest:'—', status:'In Transit', pos:'—', eta:'—', arrival:'On-Time', updated: today, _loading: true };
+  containers.push(placeholder);
+  renderTable();
+
+  try {
+    const res = await fetch("/api/lookup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, desc, today })
+    });
+
+    if (!res.ok) throw new Error(`API error ${res.status}`);
+    const info  = await res.json();
+
+    const idx = containers.findIndex(c => c.id === id);
+    if (idx !== -1) {
+      containers[idx] = {
+        id, desc,
+        origin:  (info.origin  || 'UNKNOWN').toUpperCase(),
+        dest:    (info.dest    || 'COLOMBO').toUpperCase(),
+        status:  info.status   || 'In Transit',
+        pos:     info.pos      || 'Unknown',
+        eta:     info.eta      || '—',
+        arrival: info.arrival  || 'On-Time',
+        updated: today,
+        _loading: false
+      };
+    }
+
+    setLookupStatus('success', `${id} added successfully — details auto-filled.`);
+    renderTable();
+    setTimeout(() => { closeModal(); }, 1200);
+
+  } catch (err) {
+    const idx = containers.findIndex(c => c.id === id);
+    if (idx !== -1) containers.splice(idx, 1);
+    setLookupStatus('error', 'Could not retrieve tracking details. Please try again.');
+    renderTable();
+  }
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    const modal = document.getElementById('addModal');
+    const editModal = document.getElementById('editModal');
+    const detail = document.getElementById('detailPanel');
+    if (modal.classList.contains('open')) closeModal();
+    if (editModal.classList.contains('open')) closeEditModal();
+    if (detail.classList.contains('open')) closeDetail();
+  }
+});
+
+document.getElementById('addModal').addEventListener('click', (event) => {
+  if (event.target === event.currentTarget) closeModal();
+});
+
+document.getElementById('editModal').addEventListener('click', (event) => {
+  if (event.target === event.currentTarget) closeEditModal();
+});
+
+document.getElementById('detailPanel').addEventListener('click', (event) => {
+  if (event.target === event.currentTarget) closeDetail();
+});
+
+renderTable();
+</script>
