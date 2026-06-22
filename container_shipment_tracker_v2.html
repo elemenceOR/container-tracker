@@ -211,16 +211,17 @@ tbody td { padding: 13px 14px; font-size: 13px; color: var(--color-text-primary)
 @media (max-width: 640px) {
   .stats-row { grid-template-columns: 1fr; }
   .detail-grid { grid-template-columns: 1fr; }
+  .field-group { grid-template-columns: 1fr; }
   .modal-box { padding: 18px; }
 }
 .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
 .modal-overlay.open { display: flex; }
-.modal-box { padding: 24px; width: 440px; max-width: 95vw; }
+.modal-box { padding: 24px; width: 760px; max-width: 95vw; max-height: 90vh; overflow: auto; }
 .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .modal-title { font-size: 16px; font-weight: 700; color: var(--color-text-primary); }
 .modal-sub { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 20px; line-height: 1.5; }
 .modal-close { background: none; border: none; cursor: pointer; font-size: 18px; color: var(--color-text-secondary); }
-.field-group { display: grid; gap: 12px; }
+.field-group { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .field-wrap label { font-size: 12px; color: var(--color-text-secondary); display: block; margin-bottom: 4px; }
 .field-wrap input,
 .field-wrap select {
@@ -310,7 +311,7 @@ tbody td { padding: 13px 14px; font-size: 13px; color: var(--color-text-primary)
       <span class="modal-title">Add a new container</span>
       <button class="modal-close" onclick="closeModal()" aria-label="Close"><i class="ti ti-x"></i></button>
     </div>
-    <p class="modal-sub">Enter the container ID and a short description. You can fill in the rest later using Edit entry.</p>
+    <p class="modal-sub">Enter the shipment details you want to store. Every field can be edited later from the shipment details panel.</p>
     <div class="field-group">
       <div class="field-wrap">
         <label>Container ID <span style="color:#c93030;">*</span></label>
@@ -319,6 +320,77 @@ tbody td { padding: 13px 14px; font-size: 13px; color: var(--color-text-primary)
       <div class="field-wrap">
         <label>Description <span style="color:#c93030;">*</span></label>
         <input type="text" id="newDesc" placeholder="e.g. Electronics, spare parts…" />
+      </div>
+      <div class="field-wrap">
+        <label>Origin</label>
+        <input type="text" id="newOrigin" placeholder="e.g. CHONGQING" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Destination</label>
+        <input type="text" id="newDest" placeholder="e.g. COLOMBO" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Status</label>
+        <select id="newStatus">
+          <option>In Transit</option>
+          <option>Arrived</option>
+        </select>
+      </div>
+      <div class="field-wrap">
+        <label>Current position</label>
+        <input type="text" id="newPos" placeholder="e.g. South China Sea" />
+      </div>
+      <div class="field-wrap">
+        <label>ETA</label>
+        <input type="text" id="newEta" placeholder="YYYY.MM.DD" />
+      </div>
+      <div class="field-wrap">
+        <label>Arrival</label>
+        <select id="newArrival">
+          <option>On-Time</option>
+          <option>Delayed</option>
+          <option>Early</option>
+        </select>
+      </div>
+      <div class="field-wrap">
+        <label>Vessel</label>
+        <input type="text" id="newVessel" placeholder="e.g. EVER GLORY" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Voyage</label>
+        <input type="text" id="newVoyage" placeholder="e.g. 2507E" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Cargo type</label>
+        <input type="text" id="newCargoType" placeholder="e.g. Electronics" />
+      </div>
+      <div class="field-wrap">
+        <label>Booking no.</label>
+        <input type="text" id="newBookingNo" placeholder="e.g. BK-93421" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Seal no.</label>
+        <input type="text" id="newSealNo" placeholder="e.g. SL-88214" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Shipper</label>
+        <input type="text" id="newShipper" placeholder="e.g. NIKOT LOGISTICS" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Consignee</label>
+        <input type="text" id="newConsignee" placeholder="e.g. COLOMBO IMPORTS LTD" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Quantity</label>
+        <input type="text" id="newQuantity" placeholder="e.g. 1 x 40HQ" />
+      </div>
+      <div class="field-wrap">
+        <label>Weight</label>
+        <input type="text" id="newWeight" placeholder="e.g. 18,400 KG" />
+      </div>
+      <div class="field-wrap">
+        <label>Notes</label>
+        <input type="text" id="newNotes" placeholder="Optional notes about the shipment" />
       </div>
     </div>
     <div class="modal-footer">
@@ -337,7 +409,7 @@ tbody td { padding: 13px 14px; font-size: 13px; color: var(--color-text-primary)
       <span class="modal-title">Edit container entry</span>
       <button class="modal-close" onclick="closeEditModal()" aria-label="Close"><i class="ti ti-x"></i></button>
     </div>
-    <p class="modal-sub">Update the shipment details below, then save to refresh the dashboard row and detail view.</p>
+    <p class="modal-sub">Update any shipment field here. Changes are stored in your browser so they stay after refresh.</p>
     <div class="field-group">
       <div class="field-wrap">
         <label>Container ID</label>
@@ -349,11 +421,11 @@ tbody td { padding: 13px 14px; font-size: 13px; color: var(--color-text-primary)
       </div>
       <div class="field-wrap">
         <label>Origin</label>
-        <input type="text" id="editOrigin" />
+        <input type="text" id="editOrigin" oninput="this.value = this.value.toUpperCase()" />
       </div>
       <div class="field-wrap">
         <label>Destination</label>
-        <input type="text" id="editDest" />
+        <input type="text" id="editDest" oninput="this.value = this.value.toUpperCase()" />
       </div>
       <div class="field-wrap">
         <label>Status</label>
@@ -378,6 +450,46 @@ tbody td { padding: 13px 14px; font-size: 13px; color: var(--color-text-primary)
           <option>Early</option>
         </select>
       </div>
+      <div class="field-wrap">
+        <label>Vessel</label>
+        <input type="text" id="editVessel" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Voyage</label>
+        <input type="text" id="editVoyage" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Cargo type</label>
+        <input type="text" id="editCargoType" />
+      </div>
+      <div class="field-wrap">
+        <label>Booking no.</label>
+        <input type="text" id="editBookingNo" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Seal no.</label>
+        <input type="text" id="editSealNo" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Shipper</label>
+        <input type="text" id="editShipper" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Consignee</label>
+        <input type="text" id="editConsignee" oninput="this.value = this.value.toUpperCase()" />
+      </div>
+      <div class="field-wrap">
+        <label>Quantity</label>
+        <input type="text" id="editQuantity" />
+      </div>
+      <div class="field-wrap">
+        <label>Weight</label>
+        <input type="text" id="editWeight" />
+      </div>
+      <div class="field-wrap">
+        <label>Notes</label>
+        <input type="text" id="editNotes" />
+      </div>
     </div>
     <div class="modal-footer">
       <button class="btn-cancel" onclick="closeEditModal()">Cancel</button>
@@ -389,13 +501,179 @@ tbody td { padding: 13px 14px; font-size: 13px; color: var(--color-text-primary)
 </div>
 
 <script>
-let containers = [
-  { id:"BEAU6355854", desc:"NIKOT 316",        origin:"CHONGQING", dest:"COLOMBO", status:"In Transit", pos:"Taiwan Strait",     eta:"2026.07.12", arrival:"On-Time", updated:"2026.06.22" },
-  { id:"TRHU3924820", desc:"KMAX Spare parts",  origin:"CHONGQING", dest:"COLOMBO", status:"In Transit", pos:"South China Sea",   eta:"2026.07.23", arrival:"On-Time", updated:"2026.06.22" },
-  { id:"CAIU8692951", desc:"KMAX GLOCK 96",     origin:"NINGABO",   dest:"COLOMBO", status:"In Transit", pos:"NE of Singapore",   eta:"2026.07.12", arrival:"Delayed", updated:"2026.06.22" }
+const STORAGE_KEY = 'cargotrack.containers.v1';
+
+const defaultContainers = [
+  {
+    id: 'BEAU6355854',
+    desc: 'NIKOT 316',
+    origin: 'CHONGQING',
+    dest: 'COLOMBO',
+    status: 'In Transit',
+    pos: 'Taiwan Strait',
+    eta: '2026.07.12',
+    arrival: 'On-Time',
+    vessel: 'EVER GLORY',
+    voyage: '2507E',
+    cargoType: 'Electronics',
+    bookingNo: 'BK-93421',
+    sealNo: 'SL-88214',
+    shipper: 'NIKOT LOGISTICS',
+    consignee: 'COLOMBO IMPORTS LTD',
+    quantity: '1 x 40HQ',
+    weight: '18,400 KG',
+    notes: 'Loaded and moving on schedule.',
+    updated: '2026.06.22'
+  },
+  {
+    id: 'TRHU3924820',
+    desc: 'KMAX Spare parts',
+    origin: 'CHONGQING',
+    dest: 'COLOMBO',
+    status: 'In Transit',
+    pos: 'South China Sea',
+    eta: '2026.07.23',
+    arrival: 'On-Time',
+    vessel: 'OOCL SINGAPORE',
+    voyage: '118S',
+    cargoType: 'Machinery',
+    bookingNo: 'BK-55310',
+    sealNo: 'SL-78106',
+    shipper: 'KMAX TRADING',
+    consignee: 'KMAX COLOMBO',
+    quantity: '24 Pallets',
+    weight: '11,200 KG',
+    notes: 'Transshipment through Singapore.',
+    updated: '2026.06.22'
+  },
+  {
+    id: 'CAIU8692951',
+    desc: 'KMAX GLOCK 96',
+    origin: 'NINGABO',
+    dest: 'COLOMBO',
+    status: 'In Transit',
+    pos: 'NE of Singapore',
+    eta: '2026.07.12',
+    arrival: 'Delayed',
+    vessel: 'MAERSK BAHRAIN',
+    voyage: '2408W',
+    cargoType: 'General Cargo',
+    bookingNo: 'BK-11008',
+    sealNo: 'SL-24519',
+    shipper: 'KMAX GLOBAL',
+    consignee: 'ISLAND DISTRIBUTORS',
+    quantity: '8 x 20GP',
+    weight: '9,750 KG',
+    notes: 'Delayed due to port congestion.',
+    updated: '2026.06.22'
+  }
 ];
+
+function loadContainers() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (!stored) return defaultContainers.map(item => normalizeShipment(item));
+    const parsed = JSON.parse(stored);
+    return Array.isArray(parsed) && parsed.length ? parsed.map(item => normalizeShipment(item)) : defaultContainers.map(item => normalizeShipment(item));
+  } catch (error) {
+    return defaultContainers.map(item => normalizeShipment(item));
+  }
+}
+
+function saveContainers() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(containers));
+  } catch (error) {
+    // Ignore storage failures in restricted browser contexts.
+  }
+}
+
+let containers = loadContainers();
 let activeFilter = 'all';
 let selectedId = null;
+
+function currentDateLabel() {
+  return new Date().toISOString().slice(0, 10).replace(/-/g, '.');
+}
+
+function getFieldValue(prefix, field) {
+  const el = document.getElementById(`${prefix}${field}`);
+  return el ? el.value.trim() : '';
+}
+
+function setFieldValue(prefix, field, value) {
+  const el = document.getElementById(`${prefix}${field}`);
+  if (el) el.value = value ?? '';
+}
+
+function buildShipmentRecord(prefix) {
+  return {
+    id: getFieldValue(prefix, 'Id').toUpperCase(),
+    desc: getFieldValue(prefix, 'Desc'),
+    origin: getFieldValue(prefix, 'Origin').toUpperCase(),
+    dest: getFieldValue(prefix, 'Dest').toUpperCase(),
+    status: getFieldValue(prefix, 'Status') || 'In Transit',
+    pos: getFieldValue(prefix, 'Pos'),
+    eta: getFieldValue(prefix, 'Eta'),
+    arrival: getFieldValue(prefix, 'Arrival') || 'On-Time',
+    vessel: getFieldValue(prefix, 'Vessel').toUpperCase(),
+    voyage: getFieldValue(prefix, 'Voyage').toUpperCase(),
+    cargoType: getFieldValue(prefix, 'CargoType'),
+    bookingNo: getFieldValue(prefix, 'BookingNo').toUpperCase(),
+    sealNo: getFieldValue(prefix, 'SealNo').toUpperCase(),
+    shipper: getFieldValue(prefix, 'Shipper').toUpperCase(),
+    consignee: getFieldValue(prefix, 'Consignee').toUpperCase(),
+    quantity: getFieldValue(prefix, 'Quantity'),
+    weight: getFieldValue(prefix, 'Weight'),
+    notes: getFieldValue(prefix, 'Notes')
+  };
+}
+
+function fillShipmentForm(prefix, record) {
+  setFieldValue(prefix, 'Id', record.id);
+  setFieldValue(prefix, 'Desc', record.desc);
+  setFieldValue(prefix, 'Origin', record.origin);
+  setFieldValue(prefix, 'Dest', record.dest);
+  setFieldValue(prefix, 'Status', record.status);
+  setFieldValue(prefix, 'Pos', record.pos);
+  setFieldValue(prefix, 'Eta', record.eta);
+  setFieldValue(prefix, 'Arrival', record.arrival);
+  setFieldValue(prefix, 'Vessel', record.vessel);
+  setFieldValue(prefix, 'Voyage', record.voyage);
+  setFieldValue(prefix, 'CargoType', record.cargoType);
+  setFieldValue(prefix, 'BookingNo', record.bookingNo);
+  setFieldValue(prefix, 'SealNo', record.sealNo);
+  setFieldValue(prefix, 'Shipper', record.shipper);
+  setFieldValue(prefix, 'Consignee', record.consignee);
+  setFieldValue(prefix, 'Quantity', record.quantity);
+  setFieldValue(prefix, 'Weight', record.weight);
+  setFieldValue(prefix, 'Notes', record.notes);
+}
+
+function normalizeShipment(record) {
+  return {
+    ...record,
+    id: (record.id || '').toUpperCase(),
+    desc: record.desc || '',
+    origin: (record.origin || '—').toUpperCase(),
+    dest: (record.dest || '—').toUpperCase(),
+    status: record.status || 'In Transit',
+    pos: record.pos || '—',
+    eta: record.eta || '—',
+    arrival: record.arrival || 'On-Time',
+    vessel: (record.vessel || '—').toUpperCase(),
+    voyage: (record.voyage || '—').toUpperCase(),
+    cargoType: record.cargoType || '—',
+    bookingNo: (record.bookingNo || '—').toUpperCase(),
+    sealNo: (record.sealNo || '—').toUpperCase(),
+    shipper: (record.shipper || '—').toUpperCase(),
+    consignee: (record.consignee || '—').toUpperCase(),
+    quantity: record.quantity || '—',
+    weight: record.weight || '—',
+    notes: record.notes || '—',
+    updated: record.updated || currentDateLabel()
+  };
+}
 
 function arrivalBadge(a) {
   if (a === 'On-Time') return `<span class="badge badge-on-time"><i class="ti ti-circle-check" aria-hidden="true"></i>${a}</span>`;
@@ -496,6 +774,16 @@ function selectRow(id) {
     <div class="detail-field"><label>Current position</label><span>${c.pos}</span></div>
     <div class="detail-field"><label>ETA</label><span class="mono">${c.eta}</span></div>
     <div class="detail-field"><label>Arrival</label><span>${c.arrival}</span></div>
+    <div class="detail-field"><label>Vessel</label><span>${c.vessel || '—'}</span></div>
+    <div class="detail-field"><label>Voyage</label><span>${c.voyage || '—'}</span></div>
+    <div class="detail-field"><label>Cargo type</label><span>${c.cargoType || '—'}</span></div>
+    <div class="detail-field"><label>Booking no.</label><span class="mono">${c.bookingNo || '—'}</span></div>
+    <div class="detail-field"><label>Seal no.</label><span class="mono">${c.sealNo || '—'}</span></div>
+    <div class="detail-field"><label>Shipper</label><span>${c.shipper || '—'}</span></div>
+    <div class="detail-field"><label>Consignee</label><span>${c.consignee || '—'}</span></div>
+    <div class="detail-field"><label>Quantity</label><span>${c.quantity || '—'}</span></div>
+    <div class="detail-field"><label>Weight</label><span>${c.weight || '—'}</span></div>
+    <div class="detail-field"><label>Notes</label><span>${c.notes || '—'}</span></div>
     <div class="detail-field"><label>Last updated</label><span class="mono">${c.updated}</span></div>
   `;
   document.getElementById('detailPanel').classList.add('open');
@@ -509,15 +797,7 @@ function closeDetail() {
 function openEditModal() {
   const current = containers.find(item => item.id === selectedId);
   if (!current) return;
-
-  document.getElementById('editId').value = current.id;
-  document.getElementById('editDesc').value = current.desc;
-  document.getElementById('editOrigin').value = current.origin;
-  document.getElementById('editDest').value = current.dest;
-  document.getElementById('editStatus').value = current.status;
-  document.getElementById('editPos').value = current.pos;
-  document.getElementById('editEta').value = current.eta;
-  document.getElementById('editArrival').value = current.arrival;
+  fillShipmentForm('edit', current);
   document.getElementById('editModal').classList.add('open');
   setTimeout(() => document.getElementById('editDesc').focus(), 0);
 }
@@ -527,23 +807,18 @@ function closeEditModal() {
 }
 
 function saveEditedEntry() {
-  const id = document.getElementById('editId').value.trim().toUpperCase();
+  const id = getFieldValue('edit', 'Id').toUpperCase();
   const idx = containers.findIndex(item => item.id === id);
   if (idx === -1) return;
 
-  containers[idx] = {
+  containers[idx] = normalizeShipment({
     ...containers[idx],
-    desc: document.getElementById('editDesc').value.trim(),
-    origin: document.getElementById('editOrigin').value.trim().toUpperCase(),
-    dest: document.getElementById('editDest').value.trim().toUpperCase(),
-    status: document.getElementById('editStatus').value,
-    pos: document.getElementById('editPos').value.trim(),
-    eta: document.getElementById('editEta').value.trim(),
-    arrival: document.getElementById('editArrival').value,
-    updated: new Date().toISOString().slice(0,10).replace(/-/g,'.')
-  };
+    ...buildShipmentRecord('edit'),
+    updated: currentDateLabel()
+  });
 
   closeEditModal();
+  saveContainers();
   renderTable();
   if (selectedId === id) {
     selectedId = null;
@@ -553,8 +828,9 @@ function saveEditedEntry() {
 
 function openModal() {
   document.getElementById('addModal').classList.add('open');
-  document.getElementById('newId').value = '';
-  document.getElementById('newDesc').value = '';
+  ['Id','Desc','Origin','Dest','Pos','Eta','Vessel','Voyage','CargoType','BookingNo','SealNo','Shipper','Consignee','Quantity','Weight','Notes'].forEach(field => setFieldValue('new', field, ''));
+  setFieldValue('new', 'Status', 'In Transit');
+  setFieldValue('new', 'Arrival', 'On-Time');
   setTimeout(() => document.getElementById('newId').focus(), 0);
 }
 function closeModal() {
@@ -573,15 +849,33 @@ document.getElementById('searchInput').addEventListener('keydown', (event) => {
 });
 
 function addContainer() {
-  const id   = document.getElementById('newId').value.trim().toUpperCase();
-  const desc = document.getElementById('newDesc').value.trim();
+  const record = buildShipmentRecord('new');
+  const id = record.id;
+  const desc = record.desc;
   if (!id) { alert('Please enter a container ID.'); return; }
   if (!desc) { alert('Please enter a description.'); return; }
   if (containers.find(c => c.id === id)) { alert(`Container ${id} is already being tracked.`); return; }
 
-  const today = new Date().toISOString().slice(0,10).replace(/-/g,'.');
-  const placeholder = { id, desc, origin:'—', dest:'—', status:'In Transit', pos:'—', eta:'—', arrival:'On-Time', updated: today };
+  const today = currentDateLabel();
+  const placeholder = normalizeShipment({
+    ...record,
+    updated: today,
+    origin: record.origin || '—',
+    dest: record.dest || '—',
+    pos: record.pos || '—',
+    vessel: record.vessel || '—',
+    voyage: record.voyage || '—',
+    cargoType: record.cargoType || '—',
+    bookingNo: record.bookingNo || '—',
+    sealNo: record.sealNo || '—',
+    shipper: record.shipper || '—',
+    consignee: record.consignee || '—',
+    quantity: record.quantity || '—',
+    weight: record.weight || '—',
+    notes: record.notes || '—'
+  });
   containers.push(placeholder);
+  saveContainers();
   renderTable();
   closeModal();
 }
