@@ -1,35 +1,30 @@
 # CargoTrack
 
-Simple container shipment dashboard with a server-side AI lookup endpoint.
+Simple container shipment dashboard for static hosting.
 
 ## Local run
 
-1. Install Node.js 18 or newer.
-2. Run `npm install`.
-3. Create a `.env` file from `.env.example` and set `ANTHROPIC_API_KEY`.
-4. Start the app with `npm start`.
-5. Open `http://localhost:3000`.
+1. Open `index.html` directly in a browser, or serve the folder with any static file server.
+2. The dashboard is fully client-side and does not need Node.js.
 
 ## Deploy
 
-This app is ready for static-plus-server deployment on Render, Railway, or Fly.io.
+Deploy this as a static web app on Netlify, Vercel, GitHub Pages, or Cloudflare Pages.
 
-### Render
+### Netlify
 
-- Create a new Web Service.
-- Connect this folder or repo.
-- Build command: `npm install`
-- Start command: `npm start`
-- Add an environment variable named `ANTHROPIC_API_KEY`.
+- Create a new site from the folder or Git repo.
+- Use the project root as the publish directory.
+- No build command is required.
 
-### Railway
+### GitHub Pages
 
-- Create a new service from the repo.
-- Set `ANTHROPIC_API_KEY` in the service variables.
-- Use `npm start` as the start command if needed.
+- Push the folder to a GitHub repo.
+- Enable GitHub Pages on the `main` branch.
+- Point Pages at the repo root.
 
 ### Notes
 
-- The dashboard UI is served from `index.html`.
-- AI lookup goes through `/api/lookup`, so your Anthropic key stays on the server.
-- If you want only you and your partner to use it, keep the app private and share the deployed URL directly.
+- `index.html` is the entry point.
+- `container_shipment_tracker_v2.html` contains the dashboard.
+- Share the deployed URL with your partner if you want both of you to access it.

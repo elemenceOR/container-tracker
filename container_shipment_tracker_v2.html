@@ -307,10 +307,10 @@ tbody td { padding: 13px 14px; font-size: 13px; color: var(--color-text-primary)
 <div class="modal-overlay" id="addModal">
   <div class="modal-box">
     <div class="modal-header">
-      <span class="modal-title">Track a new container</span>
+      <span class="modal-title">Add a new container</span>
       <button class="modal-close" onclick="closeModal()" aria-label="Close"><i class="ti ti-x"></i></button>
     </div>
-    <p class="modal-sub">Enter the container ID and a short description — AI will look up the rest of the details automatically.</p>
+    <p class="modal-sub">Enter the container ID and a short description. You can fill in the rest later using Edit entry.</p>
     <div class="field-group">
       <div class="field-wrap">
         <label>Container ID <span style="color:#c93030;">*</span></label>
@@ -321,11 +321,10 @@ tbody td { padding: 13px 14px; font-size: 13px; color: var(--color-text-primary)
         <input type="text" id="newDesc" placeholder="e.g. Electronics, spare parts…" />
       </div>
     </div>
-    <div class="lookup-status" id="lookupStatus"></div>
     <div class="modal-footer">
       <button class="btn-cancel" onclick="closeModal()">Cancel</button>
-      <button class="btn-lookup" id="lookupBtn" onclick="lookupAndAdd()">
-        <i class="ti ti-sparkles" aria-hidden="true"></i> Look up & add
+      <button class="btn-lookup" id="lookupBtn" onclick="addContainer()">
+        <i class="ti ti-device-floppy" aria-hidden="true"></i> Add container
       </button>
     </div>
   </div>
@@ -556,7 +555,6 @@ function openModal() {
   document.getElementById('addModal').classList.add('open');
   document.getElementById('newId').value = '';
   document.getElementById('newDesc').value = '';
-  setLookupStatus('idle');
   setTimeout(() => document.getElementById('newId').focus(), 0);
 }
 function closeModal() {
@@ -574,79 +572,18 @@ document.getElementById('searchInput').addEventListener('keydown', (event) => {
   }
 });
 
-function setLookupStatus(state, msg) {
-  const el = document.getElementById('lookupStatus');
-  const btn = document.getElementById('lookupBtn');
-  if (state === 'idle') {
-    el.style.display = 'none'; el.className = 'lookup-status';
-    btn.disabled = false;
-    btn.innerHTML = `<i class="ti ti-sparkles" aria-hidden="true"></i> Look up & add`;
-  } else if (state === 'loading') {
-    el.style.display = 'flex'; el.className = 'lookup-status loading';
-    el.innerHTML = `<div class="spinner"></div> Searching for container details…`;
-    btn.disabled = true;
-    btn.innerHTML = `<div class="spinner"></div> Looking up…`;
-  } else if (state === 'error') {
-    el.style.display = 'block'; el.className = 'lookup-status error';
-    el.innerHTML = `<i class="ti ti-alert-circle" aria-hidden="true"></i> ${msg}`;
-    btn.disabled = false;
-    btn.innerHTML = `<i class="ti ti-sparkles" aria-hidden="true"></i> Try again`;
-  } else if (state === 'success') {
-    el.style.display = 'block'; el.className = 'lookup-status success';
-    el.innerHTML = `<i class="ti ti-circle-check" aria-hidden="true"></i> ${msg}`;
-    btn.disabled = true;
-  }
-}
-
-async function lookupAndAdd() {
+function addContainer() {
   const id   = document.getElementById('newId').value.trim().toUpperCase();
   const desc = document.getElementById('newDesc').value.trim();
-  if (!id)   { setLookupStatus('error', 'Please enter a container ID.'); return; }
-  if (!desc) { setLookupStatus('error', 'Please enter a description.'); return; }
-  if (containers.find(c => c.id === id)) { setLookupStatus('error', `Container ${id} is already being tracked.`); return; }
-
-  setLookupStatus('loading');
+  if (!id) { alert('Please enter a container ID.'); return; }
+  if (!desc) { alert('Please enter a description.'); return; }
+  if (containers.find(c => c.id === id)) { alert(`Container ${id} is already being tracked.`); return; }
 
   const today = new Date().toISOString().slice(0,10).replace(/-/g,'.');
-  const placeholder = { id, desc, origin:'—', dest:'—', status:'In Transit', pos:'—', eta:'—', arrival:'On-Time', updated: today, _loading: true };
+  const placeholder = { id, desc, origin:'—', dest:'—', status:'In Transit', pos:'—', eta:'—', arrival:'On-Time', updated: today };
   containers.push(placeholder);
   renderTable();
-
-  try {
-    const res = await fetch("/api/lookup", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, desc, today })
-    });
-
-    if (!res.ok) throw new Error(`API error ${res.status}`);
-    const info  = await res.json();
-
-    const idx = containers.findIndex(c => c.id === id);
-    if (idx !== -1) {
-      containers[idx] = {
-        id, desc,
-        origin:  (info.origin  || 'UNKNOWN').toUpperCase(),
-        dest:    (info.dest    || 'COLOMBO').toUpperCase(),
-        status:  info.status   || 'In Transit',
-        pos:     info.pos      || 'Unknown',
-        eta:     info.eta      || '—',
-        arrival: info.arrival  || 'On-Time',
-        updated: today,
-        _loading: false
-      };
-    }
-
-    setLookupStatus('success', `${id} added successfully — details auto-filled.`);
-    renderTable();
-    setTimeout(() => { closeModal(); }, 1200);
-
-  } catch (err) {
-    const idx = containers.findIndex(c => c.id === id);
-    if (idx !== -1) containers.splice(idx, 1);
-    setLookupStatus('error', 'Could not retrieve tracking details. Please try again.');
-    renderTable();
-  }
+  closeModal();
 }
 
 document.addEventListener('keydown', (event) => {
